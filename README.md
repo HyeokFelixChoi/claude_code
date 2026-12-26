@@ -1,6 +1,6 @@
 # Component library
 
-React 19 + TypeScript components with CSS modules. No Tailwind.
+React 19 + TypeScript components with CSS modules. No Tailwind, and no Next.js needed. The Next.js app in `src/app` is only the demo gallery.
 
 ```bash
 npm install
@@ -11,17 +11,39 @@ Open http://localhost:3000 for the gallery.
 
 | Folder | What | License |
 |---|---|---|
-| `src/components/own` | Original components, blocks and screens | Yours |
-| `src/components/arc` | Arc UI's free set: 124 components, 15 blocks | MIT, keep `arc/LICENSE` |
-| `src/theme/brand.css` | Accent, fonts and corner radius | Yours |
+| `packages/ui` | The library, `@local/ui` (placeholder name) | |
+| `packages/ui/src/own` | 14 original components, blocks and screens; all in the library | Yours |
+| `packages/ui/src/arc` | Arc UI's free set, 139 items; 30 are in the library, the rest are there to copy | MIT, keep `arc/LICENSE` |
+| `packages/ui/src/theme/brand.css` | Accent, fonts and corner radius | Yours |
 
-## Use a piece in another project
+## Install the library in another project
 
-1. Install the packages: `npm i motion lucide-react`. Many Arc items also need `@hugeicons/react @hugeicons/core-free-icons` or a `@radix-ui` package; check the imports at the top of the file.
-2. Copy `src/components/arc/foundation.css` and `src/theme/brand.css`, and import them once at the root, in that order.
-3. For an **original**, copy its folder from `own/` plus `own/base.module.css`, keeping them side by side. `agent-workspace` also needs `agent-steps`, `chat-panel`, `context-meter` and `decision-queue`.
-4. For an **Arc** item, copy its folder plus `arc/lib` and `arc/LICENSE`, and any sibling folder it imports.
+Build a package file here:
 
-The brand fonts come from `@fontsource-variable/bricolage-grotesque` and `@fontsource-variable/instrument-sans`. Set `data-theme="dark"` on `<html>` for dark mode.
+```bash
+npm run build:ui && npm pack -w @local/ui
+```
 
-To restyle everything, edit `src/theme/brand.css` rather than the files in `arc/`.
+Then in the other project, with the path to that file:
+
+```bash
+npm install /path/to/local-ui-0.1.0.tgz
+```
+
+```tsx
+import { AgentSteps, Button, TaskBoard } from "@local/ui";
+import "@local/ui/styles.css"; // once, at the root
+import "@local/ui/fonts.css";  // optional: the brand fonts
+```
+
+Set `data-theme="dark"` on `<html>` for dark mode. To change the look in one project, set tokens such as `--link-accent` or `--radius-control` on `:root` after importing the styles. `styles.css` also sets global focus styles.
+
+## Change the library
+
+- **Add an Arc item:** add one `export` line to `packages/ui/src/index.ts`.
+- **Rename it:** change `name` in `packages/ui/package.json`, and `@local/ui` in the root `package.json` and `src/app`.
+- **Publishing:** `"private": true` blocks accidental publishing to npm. Remove it only when you mean to publish.
+
+## Copy a single piece instead
+
+Copy its folder, `arc/foundation.css` and `theme/brand.css`. An original also needs `own/base.module.css`; an Arc item also needs `arc/lib`, `arc/LICENSE` and any sibling folder it imports. Install the packages it imports.

@@ -6,6 +6,9 @@
 - Originals use their own names, layouts and APIs.
 - The shadcn CLI needs `ui.shadcn.com`, which the cloud environment blocks. Files were fetched from `https://uiarc.dev/r/<name>.json` instead.
 
+- `packages/ui` is a standalone React library: the originals plus 30 Arc basics. Checked in a Vite app without Next.js.
+- The library is private with a placeholder name until the owner chooses to publish.
+
 ## Done: originals
 - AI: agent-steps, tool-run, context-meter, voice-note, source-list, model-cost, code-change
 - Data: sheet-grid, conversion-steps

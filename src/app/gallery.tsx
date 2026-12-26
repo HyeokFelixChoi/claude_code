@@ -1,30 +1,10 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Accordion } from "@/components/arc/accordion/accordion";
-import { Badge } from "@/components/arc/badge/badge";
-import { Button } from "@/components/arc/button/button";
-import { Dialog, DialogContent, DialogTrigger } from "@/components/arc/dialog/dialog";
-import { DonutChart } from "@/components/arc/donut-chart/donut-chart";
-import { LineChart } from "@/components/arc/line-chart/line-chart";
-import { MetricCard } from "@/components/arc/metric-card/metric-card";
-import { OtpInput } from "@/components/arc/otp-input/otp-input";
-import { Rating } from "@/components/arc/rating/rating";
-import SegmentedControl from "@/components/arc/segmented-control/segmented-control";
-import { Slider } from "@/components/arc/slider/slider";
-import { Switch } from "@/components/arc/switch/switch";
-import { ThemeSwitch, type Theme } from "@/components/arc/theme-switch/theme-switch";
-import type { AgentStep } from "@/components/own/agent-steps/agent-steps";
-import { AgentWorkspace } from "@/components/own/agent-workspace/agent-workspace";
-import type { ChatMessage } from "@/components/own/chat-panel/chat-panel";
-import { CodeChange } from "@/components/own/code-change/code-change";
-import { ConversionSteps } from "@/components/own/conversion-steps/conversion-steps";
-import { MemberList, type Member } from "@/components/own/member-list/member-list";
-import { ModelCost } from "@/components/own/model-cost/model-cost";
-import { SheetGrid, type SheetRow } from "@/components/own/sheet-grid/sheet-grid";
-import { SourceList } from "@/components/own/source-list/source-list";
-import { TaskBoard, type BoardCard } from "@/components/own/task-board/task-board";
-import { ToolRun } from "@/components/own/tool-run/tool-run";
-import { VoiceNote } from "@/components/own/voice-note/voice-note";
+import {
+  Accordion, AgentWorkspace, Badge, Button, CodeChange, ConversionSteps, Dialog, DialogContent, DialogTrigger, DonutChart, Input, LineChart,
+  MemberList, ModelCost, SegmentedControl, SheetGrid, Slider, SourceList, Switch, TaskBoard, ThemeSwitch, ToolRun, VoiceNote,
+  type AgentStep, type BoardCard, type ChatMessage, type Member, type SheetRow, type Theme,
+} from "@local/ui";
 import arcIndex from "./arc-index.json";
 import s from "./gallery.module.css";
 
@@ -60,7 +40,6 @@ export function Gallery() {
     { id: "3", title: "Redesign billing page", column: "doing", tag: "Design", owner: "Mina" }, { id: "4", title: "Add audit log", column: "review", tag: "Backend", owner: "Theo" }, { id: "5", title: "Update refund policy", column: "done", tag: "Support" },
   ]);
   const [range, setRange] = useState("week");
-  const [code, setCode] = useState("");
   useEffect(() => { setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light"); return () => clearTimeout(timer.current); }, []);
   const send = (text: string) => {
     setMessages((m) => [...m, { id: `u${m.length}`, from: "user", content: text }]); setBusy(true);
@@ -86,11 +65,10 @@ export function Gallery() {
         <Demo name="own/member-list"><MemberList members={members} roles={["Admin", "Editor", "Viewer"]} onChange={setMembers} /></Demo>
         <Demo name="own/conversion-steps"><ConversionSteps title="Signup" steps={[{ label: "Visited", value: 12400 }, { label: "Started signup", value: 3100 }, { label: "Verified email", value: 2480 }, { label: "Invited a teammate", value: 744 }]} /></Demo>
       </div></section>
-      <section id="arc" className={s.section}><header><h2>Arc free set</h2><p>MIT licensed by Arc UI, shown in this theme. A sample is live below; every installed item is in the index, linked to its docs.</p></header><div className={s.grid}>
+      <section id="arc" className={s.section}><header><h2>Arc free set</h2><p>MIT licensed by Arc UI, shown in this theme. The library includes 30 of these basics. The rest are in the repo to copy, listed below with links to their docs.</p></header><div className={s.grid}>
         <Demo name="arc/button, badge, dialog"><div className={`${s.box} ${s.flow}`}><Button>Save</Button><Button variant="secondary">Cancel</Button><Button variant="danger">Delete</Button><Badge tone="success">Paid</Badge><Badge tone="warning">Due</Badge><Dialog><DialogTrigger asChild><Button variant="ghost">Open dialog</Button></DialogTrigger><DialogContent title="Archive project?" description="You can restore it later.">Nothing is deleted.</DialogContent></Dialog></div></Demo>
-        <Demo name="arc/switch, slider, rating"><div className={`${s.box} ${s.demo}`}><Switch aria-label="Email updates" defaultChecked /><Slider label="Volume" defaultValue={40} /><Rating label="Your rating" defaultValue={4} /></div></Demo>
-        <Demo name="arc/segmented-control, otp-input"><div className={`${s.box} ${s.demo}`}><SegmentedControl options={[{ value: "day", label: "Day" }, { value: "week", label: "Week" }, { value: "month", label: "Month" }]} value={range} onValueChange={setRange} label="Range" /><OtpInput label="Code" value={code} onChange={setCode} /></div></Demo>
-        <Demo name="arc/metric-card"><MetricCard label="Active users" value={8420} context="Last 7 days" change="+4%" /></Demo>
+        <Demo name="arc/switch, slider"><div className={`${s.box} ${s.demo}`}><Switch aria-label="Email updates" defaultChecked /><Slider label="Volume" defaultValue={40} /></div></Demo>
+        <Demo name="arc/segmented-control, input"><div className={`${s.box} ${s.demo}`}><SegmentedControl options={[{ value: "day", label: "Day" }, { value: "week", label: "Week" }, { value: "month", label: "Month" }]} value={range} onValueChange={setRange} label="Range" /><Input label="Email" placeholder="name@company.com" /></div></Demo>
         <Demo name="arc/accordion"><Accordion items={[{ title: "Can I use this commercially?", content: "Yes. Keep the MIT notice with the Arc files." }, { title: "Can I change it?", content: "Yes, the source is in your project." }]} /></Demo>
         <Demo name="arc/donut-chart"><div className={s.box}><DonutChart label="Traffic" data={DONUT} /></div></Demo>
         <Demo name="arc/line-chart" wide><div className={s.box}><LineChart label="Orders" series={LINE_SERIES} data={LINE} /></div></Demo>
