@@ -1,4 +1,0 @@
-.root { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
-.chat { height: min(48rem, 85vh); position: sticky; top: var(--space-4); }
-.side { display: grid; gap: var(--space-4); }
-@media (max-width: 60rem) { .root { grid-template-columns: minmax(0, 1fr); } .chat { position: static; height: 32rem; } }
