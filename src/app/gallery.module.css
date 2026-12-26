@@ -14,3 +14,7 @@
 .index { columns: 14rem; column-gap: var(--space-6); margin: 0; padding: 0; list-style: none; font-size: var(--text-sm); }
 .index a { color: inherit; display: block; padding: .2rem 0; text-decoration: none; } .index a:hover { color: var(--link-accent); text-decoration: underline; }
 @media (max-width: 40rem) { .bar { gap: var(--space-3); } .bar strong { display: none; } }
+.pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: var(--space-6) var(--space-4); align-items: start; }
+.frame { height: 24rem; border: 1px solid var(--border); border-radius: var(--radius-surface); overflow: hidden; } .frame p { margin: .25rem 0; color: var(--text-secondary); }
+.page { margin: 0; font: 600 var(--text-2xl)/1.2 var(--font-display); }
+.qr { display: grid; place-items: center; text-align: center; font-size: .75rem; }

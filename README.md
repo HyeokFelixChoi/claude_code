@@ -12,7 +12,7 @@ Open http://localhost:3000 for the gallery.
 | Folder | What | License |
 |---|---|---|
 | `packages/ui` | The library, `@local/ui` (placeholder name) | |
-| `packages/ui/src/own` | 14 original components, blocks and screens; all in the library | Yours |
+| `packages/ui/src/own` | 20 original components, blocks and screens; all in the library | Yours |
 | `packages/ui/src/arc` | Arc UI's free set, 139 items; 30 are in the library, the rest are there to copy | MIT, keep `arc/LICENSE` |
 | `packages/ui/src/theme/brand.css` | Accent, fonts and corner radius | Yours |
 

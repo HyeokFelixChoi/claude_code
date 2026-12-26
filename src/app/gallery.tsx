@@ -6,6 +6,7 @@ import {
   type AgentStep, type BoardCard, type ChatMessage, type Member, type SheetRow, type Theme,
 } from "@local/ui";
 import arcIndex from "./arc-index.json";
+import { AppBlocks } from "./app-blocks";
 import s from "./gallery.module.css";
 
 const steps: AgentStep[] = [
@@ -46,13 +47,14 @@ export function Gallery() {
     timer.current = setTimeout(() => { setBusy(false); setMessages((m) => [...m, { id: `s${m.length}`, from: "assistant", content: "This is a canned demo reply. Connect a model in onSend." }]); }, 1200);
   };
   return <>
-    <div className={s.bar}><strong>Component library</strong><nav aria-label="Sections"><a href="#screens">Screens</a><a href="#ai">AI</a><a href="#blocks">Data and blocks</a><a href="#arc">Arc free set</a></nav>
+    <div className={s.bar}><strong>Component library</strong><nav aria-label="Sections"><a href="#screens">Screens</a><a href="#app">App blocks</a><a href="#ai">AI</a><a href="#blocks">Data and blocks</a><a href="#arc">Arc free set</a></nav>
       <ThemeSwitch iconOnly theme={theme} onThemeChange={(next) => { setTheme(next); document.documentElement.dataset.theme = next; try { localStorage.setItem("theme", next); } catch {} }} /></div>
     <main className={s.main}>
       <section id="screens" className={s.section}><header><h1>Screens</h1><p>Original full-page layouts, built from the smaller pieces below. All data here is sample data.</p></header>
         <Demo name="own/agent-workspace"><AgentWorkspace chat={{ messages, busy, onSend: send, onStop: () => { clearTimeout(timer.current); setBusy(false); } }} steps={steps} decisions={decisions} onDecide={(id) => setDecisions((d) => d.filter((x) => x.id !== id))} context={{ limit: 200000, parts: [{ label: "Conversation", tokens: 46000 }, { label: "Files", tokens: 61000 }, { label: "Tools", tokens: 9500 }, { label: "Instructions", tokens: 4200 }] }} /></Demo>
         <Demo name="own/task-board"><TaskBoard title="Launch plan" columns={[{ id: "todo", title: "To do" }, { id: "doing", title: "In progress" }, { id: "review", title: "In review" }, { id: "done", title: "Done" }]} cards={cards} onChange={setCards} /></Demo>
       </section>
+      <AppBlocks />
       <section id="ai" className={s.section}><header><h2>AI</h2><p>Original pieces for agent and model interfaces.</p></header><div className={s.grid}>
         <Demo name="own/tool-run"><ToolRun name="orders.lookup" status="done" duration="0.8s" defaultOpen input={{ order: 1182 }} output="status: delivered" /><ToolRun name="email.send" status="running" /><ToolRun name="refund.create" status="error" output="Approval required" /></Demo>
         <Demo name="own/model-cost (sample prices)"><ModelCost models={[{ name: "Model A (large)", input: 5, output: 25 }, { name: "Model B (medium)", input: 2, output: 10 }, { name: "Model C (small)", input: 0.5, output: 2.5 }]} /></Demo>

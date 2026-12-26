@@ -13,11 +13,12 @@
 - AI: agent-steps, tool-run, context-meter, voice-note, source-list, model-cost, code-change
 - Data: sheet-grid, conversion-steps
 - Blocks: chat-panel, decision-queue, member-list
+- App blocks: app-nav, key-manager, billing-summary, alert-preferences, two-step-setup, csv-import
 - Screens: agent-workspace, task-board
 
 ## Next, in suggested order
 1. AI: prompt box with attachments, model picker, answer feedback, image generation frame, prompt library, evaluation results
-2. App blocks: sidebar, API keys, billing overview, notification settings, two-factor setup, import wizard
+2. App blocks: profile settings, plan picker, activity log, onboarding checklist, webhooks, support widget
 3. Charts: radar, sankey, sunburst, retention table, revenue waterfall, live stream
 4. Screens: inbox, contacts, invoice editor, product listing, analytics overview
 5. Showpiece motion: only the ones a real page needs
@@ -25,3 +26,5 @@
 ## Known gaps
 - The gallery shows a sample of the Arc set live; the rest is listed with links to its docs.
 - voice-note: only the permission-denied path was tested, not a real recording.
+- two-step-setup takes a QR image from your app; it doesn't generate one.
+- csv-import reads comma-separated files only, not semicolon or tab.
