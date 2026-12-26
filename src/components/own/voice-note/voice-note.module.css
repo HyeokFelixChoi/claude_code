@@ -1,0 +1,4 @@
+.wave { flex: 1; min-width: 0; height: 2rem; display: flex; align-items: center; gap: 2px; overflow: hidden; }
+.wave i { flex: 1; min-width: 1px; border-radius: 2px; background: var(--accent); }
+.audio { flex: 1; min-width: 0; height: 2rem; }
+.error { margin: 0; font-size: var(--text-sm); }

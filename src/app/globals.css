@@ -1,0 +1,6 @@
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/instrument-sans";
+@import "../components/arc/foundation.css";
+@import "../theme/brand.css";
+html { background: var(--background); scroll-padding-top: 4.5rem; }
+body { margin: 0; color: var(--foreground); font: 400 var(--text-base)/1.45 var(--font-body); }

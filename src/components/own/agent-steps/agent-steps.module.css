@@ -1,0 +1,13 @@
+.list { list-style: none; margin: var(--space-3) 0 0; padding: 0; }
+.step { position: relative; display: grid; grid-template-columns: 1.5rem 1fr; gap: var(--space-2); }
+.step:not(:last-child)::after { content: ""; position: absolute; left: .72rem; top: 1.75rem; bottom: -.25rem; width: 1px; background: var(--border-strong); }
+.mark { display: grid; place-items: center; height: 2rem; }
+.step[data-status="waiting"] .mark { color: var(--text-muted); }
+.toggle { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: 2rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; border-radius: .25rem; }
+button.toggle { cursor: pointer; }
+.name { flex: 1; min-width: 0; }
+.step[data-status="waiting"] .name { color: var(--text-muted); }
+.chevron { color: var(--text-muted); transition: rotate var(--duration-fast); }
+.toggle[aria-expanded="true"] .chevron { rotate: 90deg; }
+.clip { overflow: hidden; }
+.detail { margin: 0; padding: 0 0 var(--space-3); color: var(--text-secondary); font-size: var(--text-sm); max-width: 60ch; }

@@ -1,0 +1,4 @@
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: .6rem var(--space-4); border-top: 1px solid var(--border); }
+.who { display: grid; min-width: 0; } .who > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .who strong { font-weight: 500; }
+.list select { width: auto; } .error { margin: 0; font-size: var(--text-sm); }
