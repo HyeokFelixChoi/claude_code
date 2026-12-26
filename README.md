@@ -36,7 +36,7 @@ import "@local/ui/styles.css"; // once, at the root
 import "@local/ui/fonts.css";  // optional: the brand fonts
 ```
 
-Set `data-theme="dark"` on `<html>` for dark mode. To change the look in one project, set tokens such as `--link-accent` or `--radius-control` on `:root` after importing the styles. `styles.css` also sets global focus styles.
+Set `data-theme="dark"` on `<html>` for dark mode. To change the look in one project, set tokens such as `--link-accent` or `--radius-control` on `:root` after importing the styles. `styles.css` also sets global focus styles and a small page reset (box sizing, body font and colours) that your own rules override.
 
 ## Change the library
 
